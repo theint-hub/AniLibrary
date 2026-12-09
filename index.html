@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AniLibrary</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header class="logo-section">
+        <h1 class="logo"><span>Ani</span>Library</h1>
+        <div class="search-container">
+            <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" aria-hidden="true"
+                focusable="false">
+                <path
+                    d="M480 272C480 317.9 465.1 360.3 440 394.7L566.6 521.4C579.1 533.9 579.1 554.2 566.6 566.7C554.1 579.2 533.8 579.2 521.3 566.7L394.7 440C360.3 465.1 317.9 480 272 480C157.1 480 64 386.9 64 272C64 157.1 157.1 64 272 64C386.9 64 480 157.1 480 272zM272 416C351.5 416 416 351.5 416 272C416 192.5 351.5 128 272 128C192.5 128 128 192.5 128 272C128 351.5 192.5 416 272 416z" />
+            </svg>
+            <input type="search" class="search" placeholder="Search" aria-label="search anime" id="search-input">
+        </div>
+    </header>
+
+    <main>
+        <div class="genre">
+            <h2 id="genre-title">Genre</h2>
+            <div class="genre-list" role="group" aria-labelledby="genre-title">
+                <button class="genre-btn" type="button" aria-pressed="true" data-genre="">All</button>
+                <button class="genre-btn" type="button" aria-pressed="false">Action</button>
+                <button class="genre-btn" type="button" aria-pressed="false">Adventure</button>
+                <button class="genre-btn" type="button" aria-pressed="false">Comedy</button>
+                <button class="genre-btn" type="button" aria-pressed="false">Drama</button>
+                <button class="genre-btn" type="button" aria-pressed="false">Fantasy</button>
+                <button class="genre-btn" type="button" aria-pressed="false">Horror</button>
+                <button class="genre-btn" type="button" aria-pressed="false">Mahou Shoujo</button>
+                <button class="genre-btn" type="button" aria-pressed="false">Mecha</button>
+
+                <div class="more-genres" id="more-genres" hidden>
+                    <button class="genre-btn" type="button" aria-pressed="false">Music</button>
+                    <button class="genre-btn" type="button" aria-pressed="false">Mystery</button>
+                    <button class="genre-btn" type="button" aria-pressed="false">Psychological</button>
+                    <button class="genre-btn" type="button" aria-pressed="false">Romance</button>
+                    <button class="genre-btn" type="button" aria-pressed="false">Sci-Fi</button>
+                    <button class="genre-btn" type="button" aria-pressed="false">Slice of Life</button>
+                    <button class="genre-btn" type="button" aria-pressed="false">Sports</button>
+                    <button class="genre-btn" type="button" aria-pressed="false">Supernatural</button>
+                    <button class="genre-btn" type="button" aria-pressed="false">Thriller</button>
+                </div>
+
+                <button class="more-btn" type="button" aria-expanded="false" aria-controls="more-genres"
+                    id="more-btn">More +</button>
+
+            </div>
+        </div>
+
+        <div>
+            <h2 class="results-title" id="results-title">Popular anime</h2>
+            <p id="status" class="status" aria-live="polite"></p>
+            <div class="results" aria-label="Anime results" id="results"></div>
+            <nav class="btns" aria-label="Pagination">
+                <button type="button" id="previous-btn" class="previous">Previous</button>
+                <p id="page" class="page" aria-live="polite">Page 1</p>
+                <button type="button" id="next-btn" class="next">Next</button>
+            </nav>
+        </div>
+
+        <dialog class="trailer" id="trailer" aria-label="Trailer">
+            <button type="button" class="close-btn" id="trailer-close" aria-label="Close trailer">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="close" aria-hidden="true"
+                    focusable="false">
+                    <path
+                        d="M183.1 137.4C170.6 124.9 150.3 124.9 137.8 137.4C125.3 149.9 125.3 170.2 137.8 182.7L275.2 320L137.9 457.4C125.4 469.9 125.4 490.2 137.9 502.7C150.4 515.2 170.7 515.2 183.2 502.7L320.5 365.3L457.9 502.6C470.4 515.1 490.7 515.1 503.2 502.6C515.7 490.1 515.7 469.8 503.2 457.3L365.8 320L503.1 182.6C515.6 170.1 515.6 149.8 503.1 137.3C490.6 124.8 470.3 124.8 457.8 137.3L320.5 274.7L183.1 137.4z" />
+                </svg>
+            </button>
+            <iframe id="trailer-frame" title="Anime trailer"
+                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </dialog>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>
+            Data from <a href="https://anilist.co">AniList</a>.
+        </p>
+    </footer>
+    <script src="index.js"></script>
+</body>
+
+</html>
